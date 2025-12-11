@@ -163,6 +163,15 @@ make clean
 make fclean
 ```
 
+- **Rebuilding the project:**
+```bash
+# for push_swap
+make re
+
+# for checker
+make re bonus
+```
+
 ### Program usage
 - **push_swap**:
 
