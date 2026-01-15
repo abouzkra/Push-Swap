@@ -6,7 +6,7 @@
 /*   By: abouzkra <adnanbouzkraouoi037@gmail.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 16:06:51 by abouzkra          #+#    #+#             */
-/*   Updated: 2025/12/09 19:49:51 by abouzkra         ###   ########.fr       */
+/*   Updated: 2026/01/15 10:22:38 by abouzkra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	compress_op(char *str)
 	return (-1);
 }
 
-static void	execute_op(t_stack **a, t_stack **b, int op)
+static int execute_op(t_stack **a, t_stack **b, int op)
 {
 	if (op == OP_SA)
 		sa(a, 0);
@@ -45,20 +45,19 @@ static void	execute_op(t_stack **a, t_stack **b, int op)
 		rrb(b, 0);
 	else if (op == OP_RRR)
 		rrr(a, b, 0);
+	else
+		return (0);
+	return (1);
 }
 
 static int	checker(t_stack **a, t_stack **b)
 {
 	char	*line;
-	int		op;
 
 	line = get_next_line(0);
 	while (line)
 	{
-		op = compress_op(line);
-		if (op != -1)
-			execute_op(a, b, op);
-		else
+		if (!execute_op(a, b, compress_op(line)))
 			return (free(line), 0);
 		free(line);
 		line = get_next_line(0);
